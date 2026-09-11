@@ -43,18 +43,18 @@
                 - CSB2 <-
     - Connector
         - Power (2), CAN (2) = 4 pin
-        - Connectors for suspension travel sensors (4x3 pins) and Steering angle (3 pins) 
-            - Steering column / angle: [Honeywell RTY180LVDDX](https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/products/sensors/motion-position-sensors/magnetic-position-sensors/common/documents/sps-siot-rty-series-rtp-series-datasheet-32307665-b-en-ciid-154842.pdf) — Hall-effect rotary, ]180° (±90°), 5 V supply, 0.5–4.5 V ratiometric output (25 mA during output-to-GND short)
+        - Connectors for suspension travel sensors (4x3 pins) and Steering angle (6 pins) 
+            - Steering column / angle: [Honeywell RTY180LVDDX](https://prod-edam.honeywell.com/content/dam/honeywell-edam/sps/siot/en-us/products/sensors/motion-position-sensors/magnetic-position-sensors/common/documents/sps-siot-rty-series-rtp-series-datasheet-32307665-b-en-ciid-154842.pdf) — Hall-effect rotary, 180° (±90°), 5 V supply, 0.5–4.5 V ratiometric output (25 mA during output-to-GND short)
                 - 6 pin connector
                 - 10k/15k divider
             - Suspension travel sensor: [One candidate](https://www.summitracing.com/parts/hth-ht-011203)
                 - 3 pins: 5V, GND, Analog OUT
                     - 10k/15k resistors
-                - 2 x 6 pin connectors (one for front sensors, one for back)
+                - 12 pin connector
 
 - Enclosure
 
-### Project 4: Comms (Kenneth & Porter)
+### Project 4: Comms 
 - PCB
     - STM Core
     - SMD modules (same modules/ICs as in current design)
@@ -105,23 +105,18 @@
     - Wheel Speed Sensors: [One candidate](https://www.littelfuse.com/products/sensors/speed-sensors/hall-effect-sensors/55505/55505-00)
         - Data line into TIM pins on STM Core
         - Front: Shared GND, Shared 5V, 2 DI = 4 pins
-            - Y-Splice with WAGOs
         - Back: Shared GND, Shared 5V, 2 DI= 4 pins
-            - Y-Splice with WAGOs
+        - Into one 8 pin connector.
    
     - Brake pressure sensor, Brake cutoff valve: Shared GND, Shared 5V, 2 DIO = 4 pins
         - Y-Splice with WAGOs
         - Mosfet Switch for cutoff valve (similar to Gen 1)
         - Voltage Divider for [pressure sensor](https://www.haltech.com/product/ht-010908-2000-psi-brake-nitrous-pressure-sensor)
             - Data line into ADC Channel
-    - Power = 2 pins
-    - CAN1 = 2 pins
-    - CAN2 = 2 pins
-- RTDS: [](https://www.mspindy.com/spec-sheets/SC616NDR.pdf)
+    - Power, CANs = 6 pins
+- RTDS: [SC616NDR](https://www.mspindy.com/spec-sheets/SC616NDR.pdf)
     - Same enclosure, over 2 pin th solder pads
-    - Clone Dash-PCB repo and copy the AMS/IMD driving circuit with TH pads
-- Enclosure
-
+    
 ### Project 6: Dash (Sasha & Adriella)
 - STM Core
 - Display
@@ -185,17 +180,3 @@
 - Quick Release mechanism same as last seaason
 - One option for [Stickers](https://www.cubecontrols.com/product/cube-controls-stickers-2-0/?srsltid=AfmBOooiC100uyHfVWbyw9a8SNO5JCclhUKuuNgaMDKEeAwcZp5XErfA)
 - Body CAD (Mina, Ray, Yazaan)
-
-### Flashing over CAN
-- Waterproof USB-C port on Hydra
-- Hydra mounted close to bottom edge of Dash (hole in dash enclosure for connecting to the port)
-- USB-to-CAN bridge on the Dash MCU
-    - Laptop plugs into the Dash STM's USB controller, write the firmware for it to act as the bridge between the host (USB) and the shared CAN bus
-    - Bridge firmware forwards flasher traffic from USB ↔ CAN
-    - The bridge board can also flash itself: host commands it over USB to drop into its own bootloader
-- Custom application bootloader on every STM board
-    - `BL_ENTER` CAN msg → writes magic value to RTC backup register → `NVIC_SystemReset()` → bootloader sees magic, stays in update mode until flash success or `BL_EXIT` CAN msg.
-    - Backup: on every reset, bootloader listens on CAN for ~300 ms; if `BL_ENTER` heard, stays in update mode. Covers bricked / hung apps via LV master cycle
-    - Per-board CAN node ID in shared header (e.g. `0x10 PCU, 0x11 CTU, 0x12 DASH`)
-- First-flash + recovery: USB and SWD on each board directly
-- [OpenBLT](https://www.feaser.com/openblt/) as starting point, custom Python flasher with `python-can` talking through the USB-to-CAN bridge
