@@ -5,6 +5,18 @@
 - [Learning materials](learning-materials/)
 - [KiCad Practices](kicad-practices.md)
 - [Sponsorships](sponsorships.md)
+- [Gen 2 Architecture](Low-Voltage/gen-2-architecture.md)
+
+### Gen 2 Arch PCBs (private repos)
+- [STM-Core-PCB](https://github.com/NYU-Formula-SAE-Electronics/STM-Core-PCB) — STM32 core module (Hydra)
+- [Dev-Test-PCB](https://github.com/NYU-Formula-SAE-Electronics/Dev-Test-PCB) — development / testing carrier
+- [CTU-PCB](https://github.com/NYU-Formula-SAE-Electronics/CTU-PCB) — Central Telemetry Unit
+- [Comms-PCB](https://github.com/NYU-Formula-SAE-Electronics/Comms-PCB) — GPS / LoRa / LTE
+- [PCU-2.0-PCB](https://github.com/NYU-Formula-SAE-Electronics/PCU-2.0-PCB) — VCU Gen 2
+- [Dash-PCB](https://github.com/NYU-Formula-SAE-Electronics/Dash-PCB) — dash display & controls
+- [Steering-PCB](https://github.com/NYU-Formula-SAE-Electronics/Steering-PCB) — steering wheel
+- [Carrier-Template-PCB](https://github.com/NYU-Formula-SAE-Electronics/Carrier-Template-PCB) — shared carrier starting template
+- [fsae-kicad-lib](https://github.com/NYU-Formula-SAE-Electronics/fsae-kicad-lib) — shared KiCad library
 
 
 ## Links
