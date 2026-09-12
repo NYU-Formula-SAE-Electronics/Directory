@@ -85,7 +85,7 @@ If we'll have a situation with a lot of people working on projects at the same t
         - Avoid placing components on the bottom side, except for through hole components that we know we'll solder ourselves. Bottom layer assembly can get costly.
 - Vias
     - Minimum size: 0.2/0.45mm
-    - Standard size: 0.3/0.6mm
+    - Other sizes: 0.25/0.5mm & 0.3/0.6mm
     - For 500mA+ currents use 0.4/0.8mm or 0.5/1.0mm. Place multiple if space permits and current demand is high. 
     - For 2A+ currents use [Via Current Calculator](https://camptechii.com/tools-pcb-via-calculator/) to make sure your design is sound.
 - Traces
