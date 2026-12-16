@@ -1,74 +1,28 @@
-# 2026 - 2027 Season
-**1. One year is a surprisingly short time**
-**2. Test before committing & make testing easy**
-**3. KISS: Keep it simple, Stupid**
+# 2026–2027 Season
 
 ## Priorities
+
 ### Technical
-- Migration to KiCad & GitHub (LV)
-    - Centralized library for shared components & Designs
-- New LV Architecture
-- Wiring CAD
-- Finish Accumulator
-- Improved HV Boards
+- Ship LV Gen 2: Proteus (VCU+DAQ), Dash, Steering, Comms — MCU on each board, shared architecture
+- Ship HV boards: Pre-Charge (incl. TSSI), BMB 2.0, BabyBMS, Thermistor FPC
+- Finish accumulator (modules, fuses, thermistors, mid-box, top cover)
+- Wiring CAD / harness docs
+- Early ESF / electrical review submits — [deadlines](https://www.formula-hybrid.org/deadlines)
+
 ### Other
-- Early Submits for ESFs etc. [Deadlines](https://www.formula-hybrid.org/deadlines)
-- Pre-Event Eletrical Review [Only info found](https://www.formula-hybrid.org/volunteer)
-- Sponsors
-    - Connectors / harnesses
-    - PCB manufacturing
-- Read *entire* relevant sections of datasheets
+- Sponsors: connectors / harnesses, PCB fab
+- Onboard new members via [PCB Course](https://nyu-formula-sae-electronics.github.io/PCB-Course/)
 
-## High Voltage
-- IMD: Bender iso165C-1
-- BMS: Orion 
+## High voltage
 
-### Module Assembly
-- **Fuses:** Figure out a new fuse situation. We will have to do a lot of testing on what material to use (copper) and then endurance testing to see if they will become undone under different forces. 
-    - In order to test fuses we also need to fix our fuse rig.
-- **Thermistors:** Done — they just need to be glued to each module.
-- **Spotwelding:** Once we find new fuses, spotweld them to busbars, then spotweld the segment to the cells.
-- **Busbars:**
-    - Create new thin busbars?
-    - We have the materials for thick busbars — just need to bend them and put them into the modules.
-- **Thermal bonding:** Bond the thermistors to the thin busbars once they are spotwelded on.
-- **BMS testing:** Once the modules are complete, test that we can read temperature data from the Orion BMS 2. Readings were already obtained with code on the BMS expansion boards — we just need to confirm they are accurate for each module.
+- **Module work:** new fuse solution + endurance testing; thermistors via FPC bonded to busbars; spotweld busbars; verify Orion temp reads
+- **Mid-box:** finish Pre-Charge (AIR / precharge / TSSI / shutdown loop), wiring, and a mid-box wiring schematic
+- **Housing:** Nomex on walls, top-cover insulation, HVD / TSMP, etc.
 
-### Finish the Mid-Box
-- **Fix two errors on the TSSI and Precharge boards:**
-    - TSSI components need to be galvanically isolated (the connector going from the board to the TSSI lights).
-    - Precharge has a logic error that needs to be resolved.
-- **TSSI Lights:** Make TSSI lights that actually work.
-- **Wiring & documentation:** Finish wiring everything up, then create a schematic of the entire mid-box wiring for documentation purposes.
-
-### Finish Top Cover / Rest of Box
-- **Nomex insulation:** Already cut — just need to epoxy it to the walls of the accumulator housing.
-- **Top cover insulation:** Either get more insulation paper for the top cover or use polycarbonate (the top cover also needs to be insulated).
-- **Top cover components:** A few more things need to be added (HVD, TSMP, etc.). 
-
-## Low Voltage
-
-### Gen 2 System Architecture
+## Low voltage
 
 <img src="Low-Voltage/LV_Architecture_Diagram.png" alt="LV Architecture Diagram" width="700" />
 
-### [Details of Projects](gen-2-architecture.md)
+Details: [gen-2-architecture.md](Low-Voltage/gen-2-architecture.md)
 
-#### CAN Buses
-- **CAN 1:** PCU — Cascadia
-- **CAN 2:** PCU — Dash — CTU - IMD - BMS
-- **CAN 3** Dash – Steering Wheel
 
-### Improved practices
-- Test points
-- 2nd power input path or power over USB on every board
-- Central Library Structure
-```
-FSAE/
-├── fsae-kicad-lib/
-├── CTU-PCB/
-├── PCU-PCB/
-├── STM-PCB/
-├── Dash-PCB/
-└── Steering-PCB/
-```

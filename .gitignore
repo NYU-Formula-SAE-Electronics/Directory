@@ -16,10 +16,3 @@ $RECYCLE.BIN/
 
 # Linux
 *~
-
-timeline/
-
-High-Voltage/fuse-testing/.venv/
-High-Voltage/fuse-testing/logs/
-High-Voltage/fuse-testing/__pycache__/
-High-Voltage/fuse-testing/**/*.pyc
